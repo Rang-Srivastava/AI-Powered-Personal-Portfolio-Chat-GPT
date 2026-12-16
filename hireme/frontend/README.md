@@ -1,0 +1,38 @@
+# HireMe AI frontend
+
+This React/Vite app runs independently of the Python backend. It uses the
+existing `POST /chat` endpoint through a Vite development proxy.
+
+## Run locally
+
+1. Install Node.js (which includes npm). Copy `.env.example` to `.env` and set
+   `VITE_BACKEND_URL` to the URL where
+   the FastAPI app is listening. The default is `http://127.0.0.1:8000`.
+2. From this folder, install and start the frontend:
+
+   ```powershell
+   npm install
+   npm run dev
+   ```
+
+3. Open the local URL printed by Vite.
+
+Start the backend separately using your existing setup, with
+`hireme/backend` as its working directory because its existing code loads
+`resume.pdf` relative to the current directory. The development proxy forwards
+`/api/chat` to the backend's `/chat` route, avoiding a backend CORS change. For
+a production deployment, configure the hosting server to proxy `/api/chat` to
+the FastAPI `/chat` route.
+
+## Conversation history and continuity
+
+The browser stores at most the two most recently used conversations in
+`localStorage`, including their user and assistant messages. Each conversation
+has a separate frontend ID; IDs and history are not sent as separate API
+fields because the existing backend accepts only `{ "question": "..." }`.
+Instead, the frontend places the complete active conversation transcript in
+that `question` string on every request. This gives the stateless endpoint
+context without modifying the backend or adding database storage. History is
+local to the current browser and is not synchronized across devices.
+
+The backend response is read from its existing `{ "answer": "..." }` field.
