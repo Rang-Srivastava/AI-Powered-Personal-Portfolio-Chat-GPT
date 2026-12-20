@@ -35,4 +35,6 @@ that `question` string on every request. This gives the stateless endpoint
 context without modifying the backend or adding database storage. History is
 local to the current browser and is not synchronized across devices.
 
-The backend response is read from its existing `{ "answer": "..." }` field.
+The Vercel rewrite in `vercel.json` forwards production `/api/chat` requests to
+the Render backend's existing `/chat` endpoint. The backend response is read
+from its existing `{ "answer": "..." }` field.

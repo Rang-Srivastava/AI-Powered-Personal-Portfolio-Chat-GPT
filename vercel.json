@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/chat",
-      "destination": "https://ai-powered-personal-portfolio-chat-gpt.onrender.com"
+      "destination": "https://ai-powered-personal-portfolio-chat-gpt.onrender.com/chat"
     }
   ]
 }
