@@ -144,7 +144,17 @@ def home():
 
 @app.post("/chat")
 def chat(request:ChatRequest):
-    resume_path = Path("resume.pdf")
+    resume_path_setting = os.getenv("RESUME_PATH")
+    resume_path = (
+        Path(resume_path_setting)
+        if resume_path_setting
+        else Path(__file__).resolve().parent / "resume.pdf"
+    )
+    if not resume_path.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail="Resume PDF is not configured on the backend.",
+        )
     resume_text = read_pdf(resume_path)
     resume= parse_resume(resume_text)
     answer=ask_candidate(request.question,resume)

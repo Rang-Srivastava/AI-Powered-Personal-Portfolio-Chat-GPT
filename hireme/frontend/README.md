@@ -17,12 +17,13 @@ existing `POST /chat` endpoint through a Vite development proxy.
 
 3. Open the local URL printed by Vite.
 
-Start the backend separately using your existing setup, with
-`hireme/backend` as its working directory because its existing code loads
-`resume.pdf` relative to the current directory. The development proxy forwards
-`/api/chat` to the backend's `/chat` route, avoiding a backend CORS change. For
-a production deployment, configure the hosting server to proxy `/api/chat` to
-the FastAPI `/chat` route.
+Start the backend separately using your existing setup. The backend resolves
+`resume.pdf` relative to its source file by default, so its working directory
+does not affect resume loading. Since the PDF is intentionally excluded from
+Git, configure `RESUME_PATH` on Render to point to a privately provisioned
+resume file. The development proxy forwards `/api/chat` to the backend's
+`/chat` route, avoiding a backend CORS change. For production, the Vercel
+rewrite forwards `/api/chat` to the FastAPI `/chat` route.
 
 ## Conversation history and continuity
 
