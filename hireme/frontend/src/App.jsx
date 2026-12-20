@@ -167,12 +167,12 @@ export default function App() {
             <Plus size={18} />
           </button>
           <div className="topbar-title">
-            <span>HireMe AI</span>
-            <span className="status-dot" />
+            <span className="topbar-title__eyebrow">WORKSPACE</span>
+            <span>Career assistant</span>
           </div>
           <div className="topbar-label">
             <Sparkles size={14} />
-            <span>Career assistant</span>
+            <span>Resume-aware conversations</span>
           </div>
         </header>
 
