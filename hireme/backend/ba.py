@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from io import BytesIO
 from pypdf import PdfReader
 from docx import Document
 import os
@@ -117,7 +119,7 @@ def parse_resume(resume_text):
     return resume
 
 #text extraction from pdf
-def read_pdf(file_path):
+def read_pdf(file_path: Path) -> str:
     reader = PdfReader(file_path)
     text = ""
     for page in reader.pages:
